@@ -16,6 +16,18 @@ Supported editors / IDEs (LSP 3.17 over stdio):
               }
           }
       }
+  * Geany (via geany-lsp): Tools -> LSP Client -> User Configuration:
+      [all]
+      enable_by_default=true
+      use_without_project=true
+      use_outside_project_dir=true
+      document_symbols_enable=true
+
+      [reStructuredText]
+      cmd=/absolute/path/to/prezento/tools/slido_ls.py --stdio
+    (Note: ``[reStructuredText]`` is case-sensitive, and LSP is disabled by
+    default outside Geany projects unless ``enable_by_default=true`` and
+    ``use_without_project=true`` are set under ``[all]``.)
   * Neovim / Helix / Zed / Emacs (eglot/lsp-mode) / VS Code:
     Launch ``/absolute/path/to/prezento/tools/slido_ls.py`` (or ``--stdio``)
     for ``rst`` / ``restructuredtext`` filetypes.

@@ -34,10 +34,18 @@ RST text and Python 3.12+ stdlib.
 Why is the Geany symbols sidebar empty?
 ---------------------------------------
 
-Geany’s built-in parser is ctags-based and does not understand ``slido``.
-A dedicated ``rst2tags4geany.py`` helper existed briefly and was **removed
-in v1.0.3**. Load the LSP plugin and point it at ``slido_ls.py`` (INI
-section ``[restructuredtext]``). Then **Restart All Servers**.
+Geany’s built-in **Symbols** sidebar is ctags-based and does not
+understand ``slido``. A dedicated ``rst2tags4geany.py`` helper existed
+briefly and was **removed in v1.0.3**. Enable the **LSP Client** plugin,
+configure ``slido_ls.py`` under the **case-sensitive** INI section
+``[reStructuredText]`` (see :doc:`tools`), click **Restart All Servers**,
+and open the **LSP Symbols** sidebar tab.
+
+Note that **LSP is disabled by default outside projects**: unless you
+explicitly enable LSP per project or set ``enable_by_default=true`` and
+``use_without_project=true`` (along with ``document_symbols_enable=true``)
+under ``[all]``, Geany never starts any server for standalone ``.rst``
+files.
 
 The presentation HTML is blank / keys do nothing
 ------------------------------------------------

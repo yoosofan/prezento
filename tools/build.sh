@@ -21,6 +21,12 @@ run22
 #bildumilo_test_run
 
 : <<'COMMENT11'
+
+uv build
+twine check --strict dist/*
+twine upload dist/*
+
+
 uv self update
 uv tool upgrade --all
 
@@ -39,10 +45,6 @@ flake8 . --ignore=E501,W503,E203
 
 uv tool install autopep8
 autopep8 --in-place --aggressive  --recursive --list-fixes --max-line-length 79 .
-
-# build by uv
-
-uv build
 
 # uv publish dist/*
 # uv publish --token <your_pypi_token>

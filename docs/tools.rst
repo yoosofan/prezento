@@ -95,15 +95,30 @@ Geany’s built-in ctags sidebar does not understand ``slido``. Use the
 
 1. Tools → Plugin Manager → enable **LSP Client**.
 2. Tools → LSP Client → **User Configuration**.
-3. Append::
+3. Add or merge (``[reStructuredText]`` is **case-sensitive** and must
+   match ``geany --ft-names``)::
 
-       [restructuredtext]
-       cmd=/absolute/path/to/prezento/tools/slido_ls.py
+       [all]
+       enable_by_default=true
+       use_without_project=true
+       use_outside_project_dir=true
+       document_symbols_enable=true
+
+       [reStructuredText]
+       cmd=/absolute/path/to/prezento/tools/slido_ls.py --stdio
 
 4. Tools → LSP Client → **Restart All Servers**.
 
-The **Symbols** sidebar then lists numbered slides, nested diagrams, and
+The **LSP Symbols** sidebar tab (separate from Geany’s built-in ctags
+**Symbols** tab) then lists numbered slides, nested diagrams, and
 speaker notes.
+
+.. note::
+
+   **LSP is disabled by default outside projects:** Unless you explicitly
+   enable LSP per project or set ``enable_by_default=true`` and
+   ``use_without_project=true`` under ``[all]``, Geany never starts any
+   server for standalone ``.rst`` files.
 
 Visual Studio Code
 ~~~~~~~~~~~~~~~~~~

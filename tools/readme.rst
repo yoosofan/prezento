@@ -89,14 +89,24 @@ Geany supports LSP through the official `Geany Plugins <https://plugins.geany.or
 
 1. Open **Tools** > **Plugin Manager**, enable **LSP Client**, and click **OK**.
 2. Open **Tools** > **LSP Client** > **User Configuration**.
-3. Append:
+3. Add or merge the following configuration (the section header ``[reStructuredText]`` is **case-sensitive** and must match ``geany --ft-names``):
 
    .. code-block:: ini
 
-       [restructuredtext]
-       cmd=/home/absolute/path/to/here/prezento/tools/slido_ls.py
+       [all]
+       enable_by_default=true
+       use_without_project=true
+       use_outside_project_dir=true
+       document_symbols_enable=true
+
+       [reStructuredText]
+       cmd=/home/absolute/path/to/here/prezento/tools/slido_ls.py --stdio
 
 4. Save and select **Tools** > **LSP Client** > **Restart All Servers**.
+5. Open a ``.rst`` slide deck and view the **LSP Symbols** sidebar tab (distinct from Geany's built-in ctags **Symbols** tab).
+
+.. note::
+   **LSP is disabled by default outside projects:** Unless you explicitly enable LSP per project or set ``enable_by_default=true`` and ``use_without_project=true`` under ``[all]``, Geany never starts any server for standalone ``.rst`` files.
 
 Visual Studio Code (via LSP Config)
 ```````````````````````````````````

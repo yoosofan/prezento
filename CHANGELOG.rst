@@ -8,6 +8,20 @@ The project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0.html
 
 The canonical file in the GitHub repository is ``docs/CHANGELOG.rst``.
 
+Unreleased
+----------
+
+**Fixed**
+
+* **Geany ``geany-lsp`` documentation (``tools/readme.rst``, ``tools/slido_ls.py``,
+  ``docs/tools.rst``, ``docs/faq.rst``):** Corrected the case-sensitive INI section header from
+  ``[restructuredtext]`` to ``[reStructuredText]``, documented the required
+  ``[all]`` flags (``enable_by_default``, ``use_without_project``,
+  ``use_outside_project_dir``, ``document_symbols_enable``), explicitly noted
+  that LSP is disabled by default outside Geany projects for standalone
+  ``.rst`` files, added ``--stdio`` to the command example, and clarified that
+  outlines appear in the **LSP Symbols** sidebar tab.
+
 v1.2.0 (2026-12-22)
 -------------------
 
