@@ -1,7 +1,7 @@
 #!/bin/bash
 function common_tasks1(){
     bash ./tools/clean.sh
-    rsync -av --delete ~/research/projects/prezento/ ~/temp/prz/
+    rsync -av --delete ~/research/projects/prezento/prezento/ ~/temp/prz/
     #uv tool uninstall --all
     #uv cache clean
     uv tool uninstall prezento
