@@ -1,16 +1,19 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "prezento"
-version = "1.1.1"
+version = "1.2.0"
 authors = [
-  { name="Ahmad Yoosofan", email="yoosofan@gmx.com" },
+    { name = "Ahmad Yoosofan", email = "yoosofan@gmx.com" },
 ]
-description = "Another text based (rst) presentation tool"
-
+description = "Modern reStructuredText (RST) to HTML/b6plus slide generator"
 readme = "README.rst"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE.txt"]
+requires-python = ">=3.12"
 
-requires-python = ">=3.10"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
@@ -20,36 +23,40 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Multimedia :: Graphics :: Presentation",
     "Topic :: Text Processing :: Markup :: reStructuredText",
 ]
 
-keywords = ["presentation", "restructuredtext", "rst", "slides", "docutils"]
-
+keywords = [
+    "presentation",
+    "restructuredtext",
+    "rst",
+    "slides",
+    "docutils",
+    "b6plus",
+]
 
 dependencies = [
     "docutils >= 0.21",
     "pygments >= 2.20",
     "graphviz >= 0.20",
-    "pillow   >= 12.1",
+    "pillow >= 12.1",
 ]
+
 [project.urls]
 Homepage = "https://github.com/yoosofan/prezento"
+Repository = "https://github.com/yoosofan/prezento"
 Issues = "https://github.com/yoosofan/prezento/issues"
-Source = "https://github.com/yoosofan/prezento"
-Changelog   = "https://github.com/yoosofan/prezento/blob/main/docs/CHANGELOG.rst"
+Changelog = "https://github.com/yoosofan/prezento/blob/main/docs/CHANGELOG.rst"
 
 [project.scripts]
 prezento = "prezento.main:main"
-
-[build-system]
-requires = ["setuptools >= 61.0"]
-build-backend = "setuptools.build_meta"
+# Uncomment below if you move tools/slido_ls.py into src/prezento/slido_ls.py:
+# slido-ls = "prezento.slido_ls:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

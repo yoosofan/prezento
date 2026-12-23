@@ -1,10 +1,22 @@
-# -*- coding: utf-8 -*-
-#
-# prezento documentation build configuration file.
-# Sphinx / Read the Docs layout, modelled on Hovercraft!'s docs/
-# (https://github.com/regebro/hovercraft/tree/master/docs).
-#
-# This file is execfile()d with the current directory set to its containing dir.
+"""Sphinx configuration for prezento documentation (Read the Docs)."""
+
+from pathlib import Path
+import tomllib
+
+_PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
+try:
+    _META = tomllib.loads(_PYPROJECT.read_text(encoding="utf-8"))["project"]
+    release = _META["version"]
+except Exception:
+    release = "1.2.0"
+
+version = ".".join(release.split(".")[:2])
+
+# -- Project information -------------------------------------------------------
+
+project = "prezento"
+copyright = "2026, Ahmad Yoosofan"
+author = "Ahmad Yoosofan"
 
 # -- General configuration -----------------------------------------------------
 
@@ -16,19 +28,17 @@ extensions = [
     "sphinx.ext.extlinks",
 ]
 
-templates_path = ["_templates"]
+templates_path: list[str] = []
 source_suffix = ".rst"
-master_doc = "index"
-
-project = "prezento"
-copyright = "2026, Ahmad Yoosofan"
-author = "Ahmad Yoosofan"
-
-version = "1.1"
-release = "1.1.1"
+root_doc = "index"
 
 language = "en"
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "examples", "CHANGELOG.rst", "README.rst"]
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    "examples",
+]
 pygments_style = "sphinx"
 todo_include_todos = False
 

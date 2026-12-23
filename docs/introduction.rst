@@ -40,12 +40,16 @@ Design goals
 * **Semantic RST authoring** — no hand-written HTML for ordinary slides.
 * **Decoupled layers** — static HTML is generated first; b6plus only
   drives the projector mode.
-* **Modern docutils** — HTML5 translators, no deprecated APIs
-  (requires ``docutils >= 0.21``).
+* **Modern Python & docutils** — requires Python 3.12+ and
+  ``docutils >= 0.21``, using clean HTML5 translators without deprecated
+  APIs.
+* **Modern web standards** — targets current standard browsers (recent
+  Firefox, Chrome, and Opera) with modern HTML5, CSS nesting, logical
+  properties, CSS ``zoom``, and ES2023+ JavaScript.
 * **Offline first** — no CDN at runtime. Ship ``assets/b6plus.js`` next
-  to the HTML.
-* **Lecture-grade handouts** — concise and step-expanded HTML that print
-  cleanly in landscape with backgrounds enabled.
+  to the HTML (or pack everything with ``-d`` / ``--outdir``).
+* **Lecture-grade handouts** — concise and step-expanded HTML with
+  built-in ``@media print`` rules for clean landscape PDF export.
 
 What prezento is not
 --------------------

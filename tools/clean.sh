@@ -1,73 +1,52 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Script: Clean transient build, cache, and editor swap artifacts safely.
+# Usage:  bash ./tools/clean.sh   (run from the repository root)
+#
+# NOTE: Preserves tracked dotfiles such as .git/, .gitignore, .github/,
+#       and .readthedocs.yaml.
 
-# Script: Clean hidden files/folders (except .git) and Python artifacts
-# Usage: ./cleanup_root.sh
+set -euo pipefail
 
-# Duck.ai based on Claude Haiko 4.5
+echo "Removing Python build, cache, and temporary artifacts..."
 
-# Safety confirmation
-#read -p "⚠️  This will remove hidden files/folders (except .git) and Python cache files from root. Continue? (y/N) " -n 1 -r
-#echo
-#if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-#    echo "Aborted."
-#    exit 1
-#fi
-
-# Step 1: Remove hidden files and directories (except .git)
-echo "Removing hidden files and directories (except .git)..."
-for item in .*; do
-    # Skip . and .. and .git
-    if [[ "$item" != "." && "$item" != ".." && "$item" != ".git" ]]; then
-        if [[ -e "$item" ]]; then
-            rm -rf "$item"
-            echo "  Removed: $item"
-        fi
+# Transient root directories and files
+for target in \
+    build \
+    dist \
+    htmlcov \
+    .pytest_cache \
+    .mypy_cache \
+    .ruff_cache \
+    .coverage \
+    docs/_build; do
+    if [[ -e "$target" ]]; then
+        rm -rf "$target"
+        echo "  Removed: $target"
     fi
 done
 
-# Step 2: Remove Python cache and generated files
-echo "Removing Python cache and generated files..."
+# Recursive cache/build directories (never descend into .git)
+find . -path './.git' -prune -o \
+    -type d \( \
+        -name '__pycache__' -o \
+        -name '*.egg-info' -o \
+        -name '*.eggs' -o \
+        -name '.pytest_cache' -o \
+        -name '.mypy_cache' -o \
+        -name '.ruff_cache' \
+    \) -exec rm -rf {} + 2>/dev/null || true
 
-# Remove __pycache__ directories
-find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null
+# Recursive compiled bytecode, eggs, and editor swap files (never touch .git)
+find . -path './.git' -prune -o \
+    -type f \( \
+        -name '*.pyc' -o \
+        -name '*.pyo' -o \
+        -name '*.pyd' -o \
+        -name '*.egg' -o \
+        -name '*.kate-swp' -o \
+        -name '*.swp' -o \
+        -name '*~' -o \
+        -name '.DS_Store' \
+    \) -exec rm -f {} + 2>/dev/null || true
 
-# Remove .pyc files
-find . -type f -name "*.pyc" -delete 2>/dev/null
-
-# Remove .pyo files
-find . -type f -name "*.pyo" -delete 2>/dev/null
-
-# Remove .pyd files
-find . -type f -name "*.pyd" -delete 2>/dev/null
-
-# Remove .so files (compiled extensions)
-find . -type f -name "*.so" -delete 2>/dev/null
-
-# Remove egg-info directories
-find . -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null
-
-# Remove eggs directories
-find . -type d -name "*.eggs" -exec rm -rf {} + 2>/dev/null
-
-# Remove build directories
-find . -type d -name "build" -exec rm -rf {} + 2>/dev/null
-
-# Remove dist directories
-find . -type d -name "dist" -exec rm -rf {} + 2>/dev/null
-
-# Remove .pytest_cache
-find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null
-
-# Remove .mypy_cache
-find . -type d -name ".mypy_cache" -exec rm -rf {} + 2>/dev/null
-
-# Remove .coverage
-find . -type f -name ".coverage" -delete 2>/dev/null
-
-# Remove htmlcov directory
-find . -type d -name "htmlcov" -exec rm -rf {} + 2>/dev/null
-
-# Remove *.egg file
-find . -type f -name "*.egg" -delete 2>/dev/null
-
-echo "✓ Cleanup complete!"
+echo "Cleanup complete."

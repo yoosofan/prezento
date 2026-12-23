@@ -42,7 +42,7 @@ Build it::
 
     prezento demo.rst -s
 
-Then copy ``assets/b6plus.js`` next to the HTML (or use ``-d dist``).
+Then copy ``assets/b6plus.js`` next to the HTML (or pack a standalone folder with ``-d dist --outdir-only``).
 
 Migrating from Hovercraft / prezentprogramo
 -------------------------------------------

@@ -10,7 +10,8 @@ and print-ready educational handouts. It is a complete rewrite of
 impress.js.
 
 Write slides in plain text. Generate a live projector deck, a concise
-printable handout, and a frame-by-frame step handout from the same source.
+printable handout, a frame-by-frame step handout, or a self-contained
+portable folder from the same source file.
 
 .. code-block:: bash
 
@@ -22,15 +23,9 @@ This produces:
 * ``lecture.concise4pdf.html`` — flattened handout, ready to print
 * ``lecture.presentation.html`` — interactive b6plus slideshow
 
-Add ``-s`` for a step-expanded PDF handout, or ``-d outdir`` for a
-self-contained folder with copied assets.
-
-.. note::
-
-   This documentation is a Sphinx project intended for
-   `Read the Docs <https://readthedocs.io>`_, following the same layout as
-   `Hovercraft! <https://hovercraft.readthedocs.io>`_
-   (``conf.py``, ``index.rst``, a ``toctree`` of topic files, ``Makefile``).
+Add ``-s`` for a step-expanded PDF handout, ``-d outdir`` for a
+self-contained folder with copied assets and ``list_of_resources.txt``,
+or ``--outdir-only --if-changed`` for fast incremental builds.
 
 Contents
 --------

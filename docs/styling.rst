@@ -17,8 +17,8 @@ Several files, comma-separated:
 
    :css: ./assets/style.css, ./assets/rtl.css
 
-In presentation HTML, user CSS is linked **before** prezento's small
-b6plus helper stylesheet so you can override defaults.
+In all outputs, user CSS is linked **after** prezento's base and b6plus
+helper stylesheets so your custom rules cleanly win the CSS cascade.
 
 Adding JavaScript
 -----------------
@@ -27,9 +27,9 @@ Adding JavaScript
 
    :js: ./assets/custom.js
 
-Unlike Hovercraft there is no ``:js-header:`` / ``:js-body:`` split and
-no ``--js`` CLI flag. Keep scripts next to the deck; ``--outdir`` will
-copy local ones.
+Scripts are emitted with ``defer`` in declared order. Unlike Hovercraft
+there is no ``:js-header:`` / ``:js-body:`` split and no ``--js`` CLI
+flag. Keep scripts next to the deck; ``--outdir`` copies local ones.
 
 Per-slide classes
 -----------------
@@ -90,8 +90,13 @@ Graphviz sizing
 
 Graphviz writes ``width``/``height`` in points on the ``<svg>``.
 prezento strips those attributes when you pass ``:width:`` or
-``:height:`` on ``grafo``, then injects your values so CSS can scale
-the diagram.
+``:height:`` on ``grafo``, then injects your values so CSS can size the
+diagram cleanly.
+
+When you pass ``:scale:`` (e.g. ``:scale: 120%``), prezento emits the
+standard CSS ``zoom`` property on ``.graphviz-container``, scaling both
+rendering and layout space so diagrams do not overlap surrounding slide
+content in modern Firefox, Chrome, and Opera.
 
 Custom fonts
 ------------
@@ -100,9 +105,10 @@ For conference machines without network access, **bundle fonts** in
 ``assets/fonts/`` and ``@font-face`` them in your CSS. Do not rely on
 Google Fonts URLs in an air-gapped hall.
 
-Hovercraft copies ``@font-face`` files automatically when you pass a
-target directory. prezento’s equivalent is ``-d`` / ``--outdir``, which
-copies local resources it can discover from the RST/HTML.
+When you build with ``-d`` / ``--outdir``, prezento scans your local CSS
+files for relative ``url(...)`` references (including ``@font-face``
+fonts, icons, and background images) and copies them automatically into
+the standalone folder.
 
 The same rule applies to MathJax: if you need math rendering beyond
 plain CSS, ship a local copy and load it with ``:js:``.
@@ -110,17 +116,28 @@ plain CSS, ship a local copy and load it with ``:js:``.
 Print
 -----
 
-Concise/step HTML is meant to be printed from the browser. A print
-stylesheet can hide ``.slide-number`` or tighten padding::
+Concise and step HTML are meant to be printed from a modern browser.
+prezento injects zero-specificity ``:where()`` print defaults:
 
-    @media print {
-        section.slide {
-            break-after: page;
-        }
-    }
+.. code-block:: css
 
-Presentation HTML already sets ``break-after: auto`` and hides
-``.slide-number`` while ``body.full``.
+   @media print {
+       @page { size: landscape; }
+       :where(body) { print-color-adjust: exact; }
+       :where(section.slide) {
+           break-inside: avoid;
+           break-after: page;
+           &:last-of-type { break-after: auto; }
+       }
+   }
+
+Because the element selectors use ``:where()``, any rule in your custom
+``:css:`` stylesheet (for example hiding ``.slide-number`` or adjusting
+margins) overrides them without ``!important``.
+
+Slide numbers are **visible by default** in both print and b6plus
+projection modes (following Bert Bos's recommendation). Hide
+``.slide-number`` in your own CSS if you prefer unnumbered slides.
 
 b6plus visual hooks
 -------------------

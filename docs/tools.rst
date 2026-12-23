@@ -4,37 +4,52 @@ Editor tools
 Language server (``slido_ls.py``)
 ---------------------------------
 
-``tools/slido_ls.py`` is a small **Language Server Protocol** server
-aimed at reStructuredText files. It is not a full Sphinx/Esbonio
-replacement: it exists so editors can show a **symbol outline** of
-slides.
+``tools/slido_ls.py`` is a lightweight **LSP 3.17** Language Server
+tailored for ``prezento`` presentations and standalone reStructuredText
+files.
 
-The script is **stdlib-only** (``sys``, ``json``, ``re``) and is not
-installed by ``pip install prezento``. Clone the repository or copy the
-file.
+The script requires Python 3.12+, uses **only the Python standard
+library** (zero external dependencies), and is kept under ``tools/`` so
+the core package stays minimal. Clone the repository or copy the file.
 
-Behaviour
-~~~~~~~~~
+Capabilities
+~~~~~~~~~~~~
 
-* If the buffer contains ``.. prezento::``, the server is in
-  **presentation mode**. Each ``.. slido::`` becomes a top-level symbol
-  named ``(n) Title`` (or ``(n) [Untitled Slide]``).
-* Otherwise it outlines ordinary RST **section titles** as a tree.
+* **Document Symbols** (``textDocument/documentSymbol``):
 
-Implemented LSP methods:
+  * In **presentation mode** (files containing ``.. prezento::`` or
+    ``.. slido::``), emits a top-level ``prezento`` header symbol and
+    sequentially numbered ``(n) Title`` / ``(n) [Untitled Slide]``
+    symbols with full-body ranges (supporting editor breadcrumbs and
+    sticky scroll) and nested ``grafo`` and ``komento`` child symbols.
+  * In **standard RST mode**, extracts hierarchical section trees for
+    both underline and overline+underline headings across all standard
+    Docutils adornment characters.
 
-* ``initialize`` (full text sync, ``documentSymbolProvider``)
-* ``textDocument/didOpen``
-* ``textDocument/didChange``
-* ``textDocument/documentSymbol``
+* **Code Folding** (``textDocument/foldingRange``): folds slides,
+  ``grafo`` / ``komento`` blocks, and RST sections.
+* **Autocompletion** (``textDocument/completion``): suggests
+  ``prezento`` directives after ``..``, valid options after ``:``, and
+  ``left`` / ``center`` / ``right`` for ``grafo :align:``.
+* **Hover Documentation** (``textDocument/hover``): inline Markdown
+  documentation for ``prezento``, ``slido``, ``grafo``, ``komento``, and
+  their options.
+* **Real-time Diagnostics** (``textDocument/publishDiagnostics``): flags
+  deprecated ``.. yographviz::``, unknown directive options, invalid
+  ``grafo :align:`` / ``:scale:`` values, and duplicate slide ``:id:``
+  attributes.
+* **Strict LSP 3.17 Transport**: full JSON-RPC 2.0 multi-header framing,
+  exact UTF-8 byte lengths, UTF-16 character offsets (safe for Farsi,
+  Esperanto, and emoji), ``--stdio`` flag, and clean ``shutdown`` /
+  ``exit`` lifecycle handling.
 
 Why not Esbonio?
 ~~~~~~~~~~~~~~~~
 
-`Esbonio <https://github.com/swyddfa/esbonio>`_ is an excellent LSP
-for **Sphinx projects**. Standalone lecture files (no ``conf.py``,
-custom ``slido`` / ``grafo`` / ``komento``) often fail to initialise
-it. ``slido_ls.py`` only needs the RST text.
+`Esbonio <https://github.com/swyddfa/esbonio>`_ is an excellent LSP for
+**Sphinx projects**. Standalone lecture files (no ``conf.py``, custom
+``slido`` / ``grafo`` / ``komento``) often fail to initialise it.
+``slido_ls.py`` only needs the RST text and Python 3.12+.
 
 Kate
 ~~~~
@@ -66,7 +81,7 @@ In ``init.lua`` or ``ftplugin/rst.lua``::
         callback = function()
             vim.lsp.start({
                 name = "slido-ls",
-                cmd = { "/absolute/path/to/prezento/tools/slido_ls.py" },
+                cmd = { "/absolute/path/to/prezento/tools/slido_ls.py", "--stdio" },
                 root_dir = vim.fs.root(0, { ".git", "pyproject.toml" }),
             })
         end,
@@ -87,10 +102,8 @@ Geany’s built-in ctags sidebar does not understand ``slido``. Use the
 
 4. Tools → LSP Client → **Restart All Servers**.
 
-The **Symbols** sidebar then lists numbered slides.
-
-A dedicated ctags-style ``*.rst.tags`` generator was removed in v1.0.3
-in favour of this server.
+The **Symbols** sidebar then lists numbered slides, nested diagrams, and
+speaker notes.
 
 Visual Studio Code
 ~~~~~~~~~~~~~~~~~~
@@ -102,7 +115,7 @@ extension::
     {
         "lsp-config.servers": {
             "prezento-slido": {
-                "command": ["/absolute/path/to/prezento/tools/slido_ls.py"],
+                "command": ["/absolute/path/to/prezento/tools/slido_ls.py", "--stdio"],
                 "filetypes": ["restructuredtext"]
             }
         }
@@ -115,7 +128,8 @@ Helper scripts
     Packaging / deployment helper for maintainers.
 
 ``tools/clean.sh``
-    Environment scrub.
+    Safe cleanup script for Python caches, build artifacts, and editor
+    swap files (preserves ``.git`` and tracked dotfiles).
 
 ``tools/readme.rst``
     Longer notes for the tools directory, including a ``prz`` bash
